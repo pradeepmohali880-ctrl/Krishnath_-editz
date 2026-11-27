@@ -4,184 +4,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KRISHNATH EDITZ PRO</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- font-family:Arial,sans-serif;
- background:#080814;
- color:white;
- min-height:100vh;
-}
-header{
- padding:25px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #292044;
-}
-.logo{
- font-size:25px;
- font-weight:900;
- color:#bd75ff;
- text-shadow:0 0 15px #a020f0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080814;color:white;font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #34264f}
+.logo{font-size:23px;font-weight:900;color:#bd75ff}
 .logo span{color:#00eaff}
-.hero{
- text-align:center;
- padding:75px 20px 45px;
- background:radial-gradient(ellipse at top,#30205a,#080814 70%);
-}
-.tag{
- display:inline-block;
- padding:9px 18px;
- border:1px solid #a855f7;
- border-radius:30px;
- color:#d8aaff;
- font-size:12px;
- margin-bottom:20px;
-}
-h1{
- font-size:clamp(35px,7vw,65px);
- font-weight:900;
- line-height:1.15;
-}
-h1 span{
- background:linear-gradient(90deg,#a855f7,#00eaff);
- -webkit-background-clip:text;
- color:transparent;
-}
-.hero p{
- color:#aaa5bd;
- margin:20px auto;
- max-width:550px;
- line-height:1.6;
-}
-.search{
- max-width:500px;
- margin:30px auto;
- display:flex;
- background:#171426;
- border:1px solid #6941a0;
- border-radius:15px;
- overflow:hidden;
-}
-.search input{
- flex:1;
- padding:16px;
- background:transparent;
- border:0;
- outline:0;
- color:white;
- min-width:0;
-}
-.search button{
- padding:0 22px;
- border:0;
- background:linear-gradient(90deg,#9333ea,#2563eb);
- color:white;
- font-weight:bold;
-}
-section{padding:35px 7%}
-.heading{
- font-size:25px;
- margin-bottom:25px;
-}
-.heading span{color:#b66bff}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-.card{
- background:linear-gradient(145deg,#1a1730,#100e1c);
- border:1px solid #34264f;
- border-radius:18px;
- padding:25px;
- transition:.3s;
-}
-.card:hover{
- transform:translateY(-7px);
- border-color:#b45cff;
- box-shadow:0 0 25px #8b31d755;
-}
-.icon{font-size:38px;margin-bottom:15px}
-.card h3{margin-bottom:10px}
-.card p{color:#aaa5bd;font-size:14px;line-height:1.5}
-.badge{
- display:inline-block;
- margin-top:17px;
- color:#00eaff;
- font-size:12px;
-}
-footer{
- text-align:center;
- padding:30px 15px;
- color:#8e899e;
- border-top:1px solid #292044;
- margin-top:40px;
-}
+.hero{text-align:center;padding:55px 15px;background:radial-gradient(ellipse at top,#30205a,#080814 75%)}
+h1{font-size:clamp(35px,7vw,60px)}
+h1 span{color:#bd75ff}
+.hero p{color:#aaa;margin:15px auto;line-height:1.6}
+section{padding:30px 6%;max-width:850px;margin:auto}
+.card{background:#171426;border:1px solid #6941a0;border-radius:20px;padding:25px;margin-bottom:22px}
+h2{color:#d29cff;margin-bottom:20px}
+.upload{border:2px dashed #9255c9;border-radius:15px;padding:35px 10px;text-align:center;margin-bottom:20px}
+.upload input{max-width:100%;margin-top:18px}
+label{display:block;margin:20px 0 10px}
+input[type=range]{width:100%;accent-color:#bd75ff}
+button,.download{background:linear-gradient(90deg,#9333ea,#2563eb);color:white;border:0;padding:14px 20px;border-radius:10px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin-top:15px}
+button:disabled{opacity:.5}
+.preview{max-width:100%;max-height:260px;display:block;margin:15px auto;border-radius:12px}
+.result{color:#00eaff;margin-top:15px;line-height:1.7}
+small{color:#aaa}
+footer{text-align:center;padding:25px;color:#888;border-top:1px solid #34264f}
 </style>
 </head>
-<body>
-<header>
- <div class="logo">KRISHNATH <span>EDITZ</span></div>
- <div>⚡ PRO</div>
+<body><header>
+<div class="logo">KRISHNATH <span>EDITZ</span></div>
+<div>⚡ PRO</div>
 </header><div class="hero">
- <div class="tag">⚡ YOUR CREATIVE WORLD STARTS HERE</div>
- <h1>EDIT LIKE A <span>PRO</span></h1>
- <p>Discover powerful online tools for photo editing, image conversion and creativity. Fast, simple and easy to use.</p>
- <div class="search">
-  <input id="search" type="text" placeholder="Search your favourite tool...">
-  <button onclick="searchTools()">SEARCH</button>
- </div>
+<h1>IMAGE <span>COMPRESSOR</span></h1>
+<p>Compress your images easily. Fast, free and simple!</p>
 </div><section>
- <h2 class="heading">🔥 <span>POPULAR</span> TOOLS</h2>
- <div class="grid" id="tools">
-  <div class="card" data-name="image compressor">
-   <div class="icon">🗜️</div>
-   <h3>Image Compressor</h3>
-   <p>Reduce image file size while maintaining quality.</p>
-   <div class="badge">COMING SOON</div>
-  </div>
-  <div class="card" data-name="background remover">
-   <div class="icon">✂️</div>
-   <h3>Background Remover</h3>
-   <p>Remove unwanted backgrounds from your photos.</p>
-   <div class="badge">COMING SOON</div>
-  </div>
-  <div class="card" data-name="image to pdf">
-   <div class="icon">📄</div>
-   <h3>Image to PDF</h3>
-   <p>Convert your images into PDF documents.</p>
-   <div class="badge">COMING SOON</div>
-  </div>
-  <div class="card" data-name="photo resizer">
-   <div class="icon">📐</div>
-   <h3>Photo Resizer</h3>
-   <p>Resize images for social media and websites.</p>
-   <div class="badge">COMING SOON</div>
-  </div>
-  <div class="card" data-name="qr code generator">
-   <div class="icon">📱</div>
-   <h3>QR Code Generator</h3>
-   <p>Create QR codes quickly and easily.</p>
-   <div class="badge">COMING SOON</div>
-  </div>
-  <div class="card" data-name="age calculator">
-   <div class="icon">🎂</div>
-   <h3>Age Calculator</h3>
-   <p>Calculate your age in years, months and days.</p>
-   <div class="badge">COMING SOON</div>
-  </div>
- </div>
-</section><footer>
- <p>© 2026 KRISHNATH EDITZ PRO | Made with ❤️</p>
-</footer><script>
-function searchTools(){
- let value=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".card").forEach(card=>{
-  card.style.display=card.dataset.name.includes(value)?"block":"none";
- });
+<div class="card">
+<h2>⚡ Compress Your Image</h2><div class="upload">
+<h3>📸 Select Your Photo</h3>
+<p><small>Choose JPG, PNG or WebP image</small></p>
+<input type="file" id="file" accept="image/*">
+</div><img id="preview" class="preview" hidden><label>Image Quality: <b id="qualityText">70%</b></label>
+<input type="range" id="quality" min="10" max="100" value="70">
+
+<br>
+<button id="compress" disabled>COMPRESS IMAGE ⚡</button><div class="result" id="result"></div>
+<a id="download" class="download" hidden>DOWNLOAD IMAGE ⬇</a>
+</div>
+</section><footer>© 2026 KRISHNATH EDITZ PRO | Made with ❤️</footer><script>
+const fileInput=document.getElementById("file");
+const preview=document.getElementById("preview");
+const quality=document.getElementById("quality");
+const qualityText=document.getElementById("qualityText");
+const compressBtn=document.getElementById("compress");
+const result=document.getElementById("result");
+const download=document.getElementById("download");
+
+let selectedImage=null;
+
+function formatSize(bytes){
+ return bytes<1024*1024
+ ?(bytes/1024).toFixed(1)+" KB"
+ :(bytes/1024/1024).toFixed(2)+" MB";
 }
-document.getElementById("search").addEventListener("input",searchTools);
+
+quality.addEventListener("input",()=>{
+ qualityText.textContent=quality.value+"%";
+});
+
+fileInput.addEventListener("change",()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image!");
+  return;
+ }
+
+ selectedImage=file;
+ preview.src=URL.createObjectURL(file);
+ preview.hidden=false;
+ compressBtn.disabled=false;
+ result.textContent="Original Size: "+formatSize(file.size);
+ download.hidden=true;
+});
+
+compressBtn.addEventListener("click",()=>{
+ if(!selectedImage)return;
+
+ const image=new Image();
+
+ image.onload=()=>{
+  const canvas=document.createElement("canvas");
+  canvas.width=image.naturalWidth;
+  canvas.height=image.naturalHeight;
+
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(image,0,0);
+
+  const q=Number(quality.value)/100;
+
+  canvas.toBlob(blob=>{
+   if(!blob){
+    result.textContent="Compression failed. Try another image.";
+    return;
+   }
+
+   const url=URL.createObjectURL(blob);
+   const originalSize=selectedImage.size;
+   const newSize=blob.size;
+   const saved=((originalSize-newSize)/originalSize*100).toFixed(1);
+
+   download.href=url;
+   download.download="krishnath-compressed.jpg";
+   download.hidden=false;
+
+   result.innerHTML=
+   "✅ Compression Complete!<br>"+
+   "Original: "+formatSize(originalSize)+"<br>"+
+   "Compressed: "+formatSize(newSize)+"<br>"+
+   "Size Change: "+saved+"%";
+
+  },"image/jpeg",q);
+ };
+
+ image.onerror=()=>{
+  result.textContent="Could not load this image.";
+ };
+
+ image.src=URL.createObjectURL(selectedImage);
+});
 </script></body>
 </html>
