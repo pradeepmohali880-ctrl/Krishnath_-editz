@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishnath Editz</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d1c;
+ color:white;
+}
+header{
+ background:#111a32;
+ padding:22px;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+ color:#a78bfa;
+}
+.hero{
+ text-align:center;
+ padding:45px 15px;
+}
+.hero h1{font-size:35px}
+.hero p{color:#aaa}
+input{
+ padding:13px;
+ width:90%;
+ max-width:450px;
+ border-radius:10px;
+ border:1px solid #555;
+ background:#151f35;
+ color:white;
+}
+.container{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;
+ padding:20px;
+ max-width:900px;
+ margin:auto;
+}
+.card{
+ background:#151f35;
+ padding:22px 12px;
+ border-radius:15px;
+ text-align:center;
+ border:1px solid #303b59;
+}
+.card h3{font-size:17px}
+button{
+ background:#7955ff;
+ color:white;
+ border:0;
+ padding:11px 18px;
+ border-radius:8px;
+ cursor:pointer;
+}
+#tool{
+ display:none;
+ padding:25px;
+ text-align:center;
+ background:#151f35;
+ margin:20px;
+ border-radius:15px;
+}
+#tool input{margin:12px}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>🔥 KRISHNATH EDITZ</header>
+
+<div class="hero">
+<h1>All In One Tools</h1>
+<p>Free Online Tools For Everyone</p>
+<input id="search" placeholder="Search tools..." oninput="searchTools()">
+</div>
+
+<div class="container" id="tools">
+<div class="card"><h3>🗜️ Image Compressor</h3><button onclick="openTool('compress')">Open</button></div>
+<div class="card"><h3>📐 Image Resizer</h3><button onclick="openTool('resize')">Open</button></div>
+<div class="card"><h3>🎂 Age Calculator</h3><button onclick="openTool('age')">Open</button></div>
+<div class="card"><h3>▦ QR Generator</h3><button onclick="openTool('qr')">Open</button></div>
+<div class="card"><h3>📄 Image to PDF</h3><button onclick="openTool('pdf')">Open</button></div>
+</div>
+
+<div id="tool">
+<h2 id="title"></h2>
+<div id="content"></div>
+<button onclick="document.getElementById('tool').style.display='none'">Close</button>
+</div>
+
+<footer>© 2026 Krishnath Editz</footer>
+
+<script>
+function searchTools(){
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{
+ c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+ });
+}
+
+function openTool(type){
+ let box=document.getElementById('tool');
+ let content=document.getElementById('content');
+ box.style.display='block';
+
+ if(type==='age'){
+ document.getElementById('title').innerText='Age Calculator';
+ content.innerHTML='<input type="date" id="dob"><br><button onclick="calculateAge()">Calculate</button><p id="result"></p>';
+ }
+ else if(type==='qr'){
+ document.getElementById('title').innerText='QR Generator';
+ content.innerHTML='<input id="qrtext" placeholder="Enter text or URL"><br><button onclick="generateQR()">Generate QR</button><div id="result"></div>';
+ }
+ else if(type==='compress'||type==='resize'){
+ document.getElementById('title').innerText=type==='compress'?'Image Compressor':'Image Resizer';
+ content.innerHTML='<input type="file" id="img" accept="image/*"><br><input type="number" id="w" placeholder="Width (px)"><br><input type="number" id="h" placeholder="Height (px)"><br><button onclick="processImage()">Process Image</button><div id="result"></div>';
+ window.currentTool=type;
+ }
+ else if(type==='pdf'){
+ document.getElementById('title').innerText='Image to PDF';
+ content.innerHTML='<p>PDF conversion feature coming soon.</p>';
+ }
+ box.scrollIntoView({behavior:'smooth'});
+}
+
+function calculateAge(){
+ let v=document.getElementById('dob').value;
+ if(!v)return;
+ let b=new Date(v),n=new Date();
+ let age=n.getFullYear()-b.getFullYear();
+ if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))age--;
+ document.getElementById('result').innerText='Your Age: '+age+' Years';
+}
+
+function generateQR(){
+ let t=document.getElementById('qrtext').value;
+ if(!t)return;
+ document.getElementById('result').innerHTML='<img width="200" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(t)+'">';
+}
+
+function processImage(){
+ let file=document.getElementById('img').files[0];
+ if(!file)return alert('Select an image');
+ let reader=new FileReader();
+ reader.onload=e=>{
+ let img=new Image();
+ img.onload=()=>{
+ let w=Number(document.getElementById('w').value)||img.width;
+ let h=Number(document.getElementById('h').value)||img.height;
+ let c=document.createElement('canvas');
+ c.width=w;c.height=h;
+ c.getContext('2d').drawImage(img,0,0,w,h);
+ let url=c.toDataURL('image/jpeg',.7);
+ let a=document.createElement('a');
+ a.href=url;a.download='krishnath-editz.jpg';
+ a.innerText='Download Image';
+ document.getElementById('result').innerHTML='';
+ document.getElementById('result').appendChild(a);
+ };
+ img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
